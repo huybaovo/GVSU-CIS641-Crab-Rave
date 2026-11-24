@@ -36,3 +36,8 @@ The purpose of this document is to outline the software requirement specificatio
     3. P3: The game shall not exceed  4 GB of maximum runtime memory allocation during continuous level execution.
 2. Compatibility
     1. C1: The source code and project architecture shall be fully compatible with GODOT 4.7.2 without requiring custom engine source recompilation.
+    2. C2:
+    3. C3:
+    4. C4:
+    5. C5:
+3. Accessibility

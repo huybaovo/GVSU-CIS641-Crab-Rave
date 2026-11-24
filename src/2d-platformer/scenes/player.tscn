@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dlfe6f2ged16l" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/character_berie_idle.png" id="2_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://bvqmo0kyi6ys3" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/character_berie_jump.png" id="3_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://bditfycfv2jn7" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/character_berie_run.png" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://bulrd70lqsrpa" path="res://assets/sfx/dragon-studio-cartoon-jump.mp3" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nr8wp"]
 atlas = ExtResource("1_dqkch")
@@ -80,7 +81,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_d2bti")
 }],
 "loop": 1,
-"name": &"fall",
+"name": &"falling",
 "speed": 10.0
 }, {
 "frames": [{
@@ -114,7 +115,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_rjqkl")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"jumping",
 "speed": 10.0
 }, {
 "frames": [{
@@ -137,17 +138,27 @@ animations = [{
 "texture": SubResource("AtlasTexture_bjha6")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"running",
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjinp"]
+size = Vector2(30, 30)
+
 [node name="Player" type="CharacterBody2D" unique_id=1478203673]
-position = Vector2(-1, 0)
 script = ExtResource("1_qlg0r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=992037321]
 texture_filter = 1
-position = Vector2(1, -1)
 sprite_frames = SubResource("SpriteFrames_vondl")
-animation = &"idle"
+animation = &"jumping"
 autoplay = "idle"
+frame_progress = 0.5440554
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=378500765]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_kjinp")
+metadata/_edit_group_ = true
+
+[node name="jumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1933161604]
+stream = ExtResource("6_tuyoq")

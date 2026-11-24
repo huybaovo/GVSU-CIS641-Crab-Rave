@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dd5wtiwnawknc"]
+
+[ext_resource type="Texture2D" uid="uid://bc4o4tcbnwxft" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/PNG/background.png" id="1_l6cm7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
+bg_color = Color(0.95924395, 0.6221446, 0.3331912, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
+bg_color = Color(0.7055136, 0.40429258, 0.104537256, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(0.7277083, 0.41732427, 0.11045913, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.73432726, 0.42242438, 0.10845537, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control" unique_id=1518816668]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Sprite2D" parent="." unique_id=672426420]
+position = Vector2(576.00006, 324)
+scale = Vector2(3.6000001, 3.6)
+texture = ExtResource("1_l6cm7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=288015383]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.5
+offset_top = -19.0
+offset_right = 219.5
+offset_bottom = 190.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=520560525]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_constants/h_separation = 60
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_tbgi4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tbgi4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
+text = "Start!
+"
+
+[node name="LeaderboardButton" type="Button" parent="VBoxContainer" unique_id=960837598]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_constants/h_separation = 60
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_tbgi4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tbgi4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ekxnf")
+text = "Leaderboard!
+"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=1053595662]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_constants/h_separation = 60
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_tbgi4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tbgi4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqqt6")
+text = "Exit!
+"
+
+[node name="Label" type="Label" parent="." unique_id=24867030]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -182.5
+offset_top = 67.0
+offset_right = 182.5
+offset_bottom = 173.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_font_sizes/font_size = 28
+text = "Adventure On The Beach!"
+horizontal_alignment = 1
+vertical_alignment = 1

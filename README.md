@@ -4,7 +4,7 @@ This project is the creation of a simple side scrolling 2D platformer using the 
 
 ## Team Members and Roles
 
-* Huy Vo 
+* Huy Vo
 
 ## Artifact & Document Quick Links
 
@@ -15,6 +15,12 @@ This project is the creation of a simple side scrolling 2D platformer using the 
 * [User Diagrams](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf)
 * [Proposal Template](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/docs/proposal-template.md)
 * [Software Requirements Specification](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/docs/software_requirements_specification.md)
+
+## Assets Used Citation
+
+* [Berie's Adventure Seaside Asset Pack by Crusenho](https://crusenho.itch.io/beriesadventureseaside)
+* [Cartoon Jump Sound Effect by DRAGON-STUDIO](https://pixabay.com/sound-effects/search/jump/)
+* [Coin Sound Effect by freesound_gamestudio](https://pixabay.com/sound-effects/search/coin/)
 
 ## Prerequisites
 

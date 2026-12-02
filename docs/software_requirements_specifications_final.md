@@ -6,6 +6,8 @@ The purpose of this document is to outline the software requirement specificatio
     1. M1: When the user presses and holds either the Up Arrow key or the ‘W’ key, the player avatar shall move upward along the Y-axis at the designated movement speed until the key is released.
     2. M2: When the user presses and holds either the Left Arrow key or the "A" key, the player avatar shall move left along the X-axis at the designated movement speed until the key is released.
     3. M3: When the user presses and holds either the Right Arrow key or the "D" key, the player avatar shall move left along the X-axis at the designated movement speed until the key is released.
+    4. M4: When the player avatar is in the air, the character be affected by a gravity of 1500 px/s until the player lands on a platform object.
+    5. M5: When no key is pressed, the player avatar shall move at a velocity of 0 px/s.
 2. Level/Stage
     1. S1: The game stage shall scroll automatically along the positive X-axis from (0, 0) to (1150, 0) at a constant velocity of 100 pixels per second, while background layers loop seamlessly via Parallax2D.
     2. S2: The player character's collision boundaries shall resolve contact with all static environment meshes to prevent visual intersection.

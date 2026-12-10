@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://4f57uonxvuok"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjinp"]
+bg_color = Color(0.618253, 0.38283786, 0, 1)
+
+[node name="ScoreRow" type="Control" unique_id=1741639441]
+custom_minimum_size = Vector2(0, 100)
+custom_maximum_size = Vector2(-1, 101)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -652.0
+offset_bottom = -548.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1504334709]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 100.0
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="HBoxContainer" unique_id=1604116295]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_kjinp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="HBoxContainer" unique_id=284965716]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_kjinp")
+horizontal_alignment = 1
+vertical_alignment = 1

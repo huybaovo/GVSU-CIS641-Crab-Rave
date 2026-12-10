@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="2DPlatformer"
-run/main_scene="uid://dylx8f2wxcjy3"
+run/main_scene="uid://dd5wtiwnawknc"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://bf8m5jkw602i7"
 
 [display]
 

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://d3ya02ulchakk"]
+
+[ext_resource type="Texture2D" uid="uid://bc4o4tcbnwxft" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/PNG/background.png" id="1_mrg81"]
+[ext_resource type="Script" uid="uid://dwndeqn5oq4ow" path="res://scripts/leaderboard.gd" id="1_wgq7h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrg81"]
+bg_color = Color(0.7389564, 0.3934627, 0.089348234, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wgq7h"]
+bg_color = Color(0.45381463, 0.2524874, 0.045914993, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="leaderboard" type="Control" unique_id=2000558030]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wgq7h")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=811776786]
+position = Vector2(576, 320)
+scale = Vector2(3.6000001, 3.6)
+texture = ExtResource("1_mrg81")
+
+[node name="ScoreList" type="VBoxContainer" parent="." unique_id=595966193]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -296.0
+offset_right = 250.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="." unique_id=711904970]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.5
+offset_top = -69.0
+offset_right = 147.5
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_constants/h_separation = 60
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_mrg81")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mrg81")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wgq7h")
+text = "Back
+"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

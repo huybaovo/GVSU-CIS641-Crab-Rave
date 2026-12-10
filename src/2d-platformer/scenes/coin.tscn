@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cnekkvmecxvy0"]
+
+[ext_resource type="Script" uid="uid://csvkkndocbk3g" path="res://scripts/coin.gd" id="1_11l1o"]
+[ext_resource type="Texture2D" uid="uid://biwgkx7ydhxnv" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/collectibles_coin_gold.png" id="1_rwqht"]
+[ext_resource type="AudioStream" uid="uid://dp2mjn837yfrn" path="res://assets/sfx/drop-coin.mp3" id="2_i64fm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i64fm"]
+atlas = ExtResource("1_rwqht")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11l1o"]
+atlas = ExtResource("1_rwqht")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d14el"]
+atlas = ExtResource("1_rwqht")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ikuy"]
+atlas = ExtResource("1_rwqht")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kjinp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i64fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11l1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d14el")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ikuy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pwat6"]
+
+[node name="coin" type="Area2D" unique_id=1154490887]
+script = ExtResource("1_11l1o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=541870295]
+sprite_frames = SubResource("SpriteFrames_kjinp")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1137444411]
+shape = SubResource("RectangleShape2D_pwat6")
+
+[node name="CollectSound" type="AudioStreamPlayer2D" parent="." unique_id=1505372462]
+stream = ExtResource("2_i64fm")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1237540182]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

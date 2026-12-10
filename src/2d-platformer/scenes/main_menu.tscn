@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dd5wtiwnawknc"]
 
+[ext_resource type="Script" uid="uid://datgbdrtd0uun" path="res://scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="Texture2D" uid="uid://bc4o4tcbnwxft" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/PNG/background.png" id="1_l6cm7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
@@ -41,6 +42,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ekxnf")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=672426420]
 position = Vector2(576.00006, 324)
@@ -113,3 +115,7 @@ theme_override_font_sizes/font_size = 28
 text = "Adventure On The Beach!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

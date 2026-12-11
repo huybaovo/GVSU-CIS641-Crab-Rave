@@ -1,5 +1,5 @@
 # Overview
-The purpose of this document is to outline the software requirement specifications of the 2D platformer game. This document will outline the functional and non-functional requirements to be met when creating the game.
+The purpose of this document is to outline the software requirement specifications of the 2D platformer game. This document will outline the functional and non-functional requirements to be met when creating the game. Additionally, this document will also outline change of management plan.
 
 ## Functional Requirements
 
@@ -107,27 +107,108 @@ The purpose of this document is to outline the software requirement specificatio
 | NFR25 | The leaderboard.json serialization logic shall parse entries using key-value dictionaries so additional metadata fields (such as timestamps, difficulty modes, or coins collected) can be added in future updates while remaining backward-compatible with older save files. |
 
 # Change Mangement Plan
+This section will be about an outline defining the plan on integrating Adventure On the Beach into an organization’s existing software ecosystem. This is to be deployed internally for employee recreation or wellness breaks introducing new software into a corporate environment requires minimizing technical friction and respecting workstation policies.
 
 ## User Training & Onboarding Plan
-Becuase this software is a standalone 2D game and not a complex enterprise software, training focuses on frictionless player onboarding with zero-learning-curve UI design:
+Becuase this software is a simple standalone 2D game and not a complex enterprise software, training focuses on frictionless player onboarding, intuitive UI design, and learning through gameplay exploration rather than formal instruction.
 
 ### Self-Guide First-Time User Experience
-* 
+This application is designed to deliver an intuitive, single-click entry point via the "Play" button on main_menu.tscn with no external manuals or tutorials required to begin. All navigation buttons are clearly labeled so users immediately know which scene they are transitioning to. While the game does not clutter the screen with tutorial pop-ups, it relies on standard, familiar 2D platformer control conventions (WASD and Arrow Keys for movement and jumping) so users can instinctively control player.tscn inside main.tscn within seconds.
+
+### In-Game Visual Affordances & Feedback:
+As this is a standalone 2D game, Players learn the game's mechanics organically through environmental, audio, and visual cues rather than walls of text. Distinct character silhouettes, continuous animation loops on coin.tscn, and immediate feedback from score counter updates, sound effects, and visual animations upon collecting items—reinforce cause-and-effect interactions to allow new players to master the objective naturally.
+
+### Bundled Lightweight Quick-Start Documentation
+With the game application, a very simple text file README.txt is packaged alongside the project in the source folder covering how the user can run the project themselves and also includes the control mapping scheme of the game.
 
 ## Ecosystem & Software Integration Plan
+To ensure the game runs smoothly within standard Windows 10 and Windows 11 environments without interfering with existing corporate tools or requiring invasive setup procedures, the build adheres to a set isolation and compatibility standards.
 
+### Zero-Dependency Standalone Packaging
+Store all save leaderboard save data strictly within Godot's user:// directory (%APPDATA%\Godot\app_userdata\AdventureOntheBeach), avoiding restricted C:\Program Files write permissions or Windows Registry modifications. Users and IT administrators do not need to install the Godot engine, Visual C++ redistributables, or external runtime libraries, eliminating dependency conflicts with existing workstation software. If needed, Godot engine can be installed as an alternative way to run the Godot game project.
+
+### Standardized OS File & Directory Compliance
+All persistent leaderboard and save data is stored strictly within Godot's user:// directory (%APPDATA%\Godot\app_userdata\AdventureOntheBeach). By keeping runtime writes inside the user's local profile directory, the application avoids restricted C:\Program Files write permissions, requires zero Windows Registry modifications, and runs cleanly under standard, non-administrator user accounts.
+
+### Hardware & Display Compatibility
+Game is configured to Godot's viewport stretch mode (canvas_items / keep aspect ratio) so the game scales cleanly across standard 1080p/1440p Windows monitors, windowed/fullscreen toggles, and standard USB/Bluetooth HID input devices (keyboards and gamepads).
+
+### Clean Uninstallation
+Distribution is portable and isolated to its release folder and %APPDATA%, removing the software requires no uninstaller wizard and leaves behind no orphaned background services. Users or IT staff can cleanly remove the application simply by deleting the game folder and, if desired, removing the AdventureOntheBeach data folder inside %APPDATA%.
 
 ## Issue Discovery & Resolution Plan
+To ensure that any bugs, crashes, or usability problems discovered after deployment are captured and resolved reliably, the project establishes a structured post-release maintenance workflow.
 
+### Centralized Defect Tracking
+All post-deployment issues—whether reported by end users or identified during ongoing testing—are logged in a centralized, version-controlled issue tracker (such as GitHub Issues). Each report follows a standardized format capturing the build version, Windows OS version, affected scene (e.g., main_menu.tscn, main.tscn), steps to reproduce, and expected versus actual behavior.
 
-# Traceability links
+### Diagnostic Logging & User Reporting
+To help users report issues accurately without needing technical debugging skills, the release build retains Godot’s file-logging system, writing runtime errors and warnings automatically to %APPDATA%\Godot\app_userdata\AdventureOntheBeach\logs\. Alongside the README.txt contact instructions, users can easily locate and attach their generated godot.log file when submitting a bug report, giving developers immediate visibility into the root cause.
+
+### Patch Delivery & Verification
+As core gameplay elements (player.tscn, coin.tscn) are built as independent, encapsulated scenes, bug fixes can be isolated to specific scripts without destabilizing unrelated features. Once a fix is implemented, it undergoes testing on clean Windows 10 and Windows 11 test environments to verify both the fix and core gameplay stability before being packaged and redistributed as a numbered patch release (e.g., v1.0.1).
+
+## Traceability links
+This section is linking artifacts created for the project and connecting them to requirement IDs to have a traceable documentation of how system works.
 
 ## Use Case Diagram Traceability
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| [userDiagram.pdf](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf) | Start Menu Navigation | FR11-15, FR31 |
+| [userDiagram.pdf](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf) | User Plays Platformer Game | FR01-05, FR06, FR09 FR23 |
 
 ## Class Diagram Traceability
+| Artifact Name | Requirement ID |
+| :-------------: |:----------: |
+| Player | FR01-05, NFR16, NFR18, NFR20, NFR24 |
+| Platform/InfiniteWorld | FR08, FR09, FR10, NFR19 |
+| Coin/Collectable | FR16-20, NFR17 |
+| Game/Scenario | FR06-10, NFR23 |
+| Background | FR06 |
+| Camera | FR07 |
 
 ## Activity Diagrame Traceability
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| [main_menu.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/main_menu.gd) | Browse Main Menu | FR11-13 |
+| [leaderboard.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/leaderboard.gd) | Show Leaderboard | FR27-31 |
+| [main.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/main.gd) | Run Game to Game Over | FR07, FR08, FR21-23 |
+| [tile_map_layer.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/tile_map_layer.gd) | Platform Loops Infinitely | FR06, FR09, FR10 |
 
 ## CRC Traceability
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| [player.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/player.gd) | Player | FR01-05 |
+| [tile_map_layer.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/tile_map_layer.gd) | Platform | TBD |
+| [main_menu.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/main_menu.gd) | Main Menu | FR11-15 |
+| [main.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/main.gd) | Game | TBD |
+| [coin.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/coin.gd) | Collectable | TBD |
+
+## Object Diagram Traceability
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| [main.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/main.gd) | mainScene: Scenario | FR17 |
+| [tile_map_layer.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/tile_map_layer.gd) | platform1, platform2: Platform | TBD |
+| [coin.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/coin.gd) | coin1, coin2: Coin | FR18 |
+
+## State Machine Diagram Traceability
+| Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
+| [player.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/player.gd) | Control Movement | FR01-05 |
+
+## Sequence Diagram Traceability
+| Artifact ID | Artifact Name | Requirement ID |
+| [coin_spawner.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/coin_spawner.gd) | Generate/Request Coin | FR17 |
 
 # Software Artifacts
+The purpose of this section is to provide shortcuts to artifacts used for traceability and also link to the zip folder containing the game in a zip file.
+
+* [Use Case Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf)
+* [Activity Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf)
+* [CRC](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/CRC.pdf)
+* [First Class Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/classDiagram.pdf)
+* [Class Diagram UML of Project](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/projectUML.pdf)
+* [Object Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/objectDiagramProject.pdf)
+* [State Machine Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/stateMachine.pdf)
+* [Sequence Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/sequenceDiagram.pdf)
+* [Adventure On The Beach Game zip File With Executable](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/AdventureOnTheBeach.zip)

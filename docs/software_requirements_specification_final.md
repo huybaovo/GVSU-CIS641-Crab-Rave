@@ -212,4 +212,4 @@ The purpose of this section is to provide shortcuts to artifacts used for tracea
 * [Object Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/objectDiagramProject.pdf)
 * [State Machine Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/stateMachine.pdf)
 * [Sequence Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/sequenceDiagram.pdf)
-* [Adventure On The Beach Game zip File With Executable](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/AdventureOnTheBeach.zip)
+* [Adventure On The Beach Game .zip File With Executable](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/AdventureOnTheBeach.zip)

@@ -198,6 +198,7 @@ This section is linking artifacts created for the project and connecting them to
 
 ## Sequence Diagram Traceability
 | Artifact ID | Artifact Name | Requirement ID |
+| :-------------: | :----------: | :----------: |
 | [coin_spawner.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/coin_spawner.gd) | Generate/Request Coin | FR17 |
 
 # Software Artifacts

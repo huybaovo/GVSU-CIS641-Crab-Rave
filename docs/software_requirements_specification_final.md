@@ -202,7 +202,7 @@ This section is linking artifacts created for the project and connecting them to
 | [coin_spawner.gd](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/src/2d-platformer/scripts/coin_spawner.gd) | Generate/Request Coin | FR17 |
 
 # Software Artifacts
-The purpose of this section is to provide shortcuts to artifacts used for traceability and also link to the zip folder containing the game in a zip file.
+The purpose of this section is to provide shortcuts to artifacts used for traceability and also link to the .zip file containing the game.
 
 * [Use Case Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf)
 * [Activity Diagram](https://github.com/huybaovo/GVSU-CIS641-Crab-Rave/blob/main/artifacts/userDiagram.pdf)
